@@ -78,7 +78,7 @@ const SignIn = () => {
         return;
       }
 
-      setNotice('Sign-up submitted. Please check your email to confirm, then sign in.');
+      setNotice('Бүртгэл илгээгдлээ. Имэйлээ шалгаад баталгаажуулсны дараа нэвтэрнэ үү.');
       return;
     }
 
@@ -103,7 +103,7 @@ const SignIn = () => {
         >
           <div className="mb-12">
             <Link to="/" className="text-4xl font-normal font-signature mb-2 block">Wepro Uugii</Link>
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-outline">Architectural Integrity in Real Estate</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-outline">Үл хөдлөхөд архитектурын үнэнч зарчим</p>
           </div>
 
           <div className="bg-white p-10 rounded-3xl shadow-sm border border-outline/5">
@@ -113,7 +113,7 @@ const SignIn = () => {
                 onClick={() => setIsSignUp(false)}
                 className={`text-sm font-semibold ${!isSignUp ? 'text-primary' : 'text-outline/60'}`}
               >
-                Sign In
+                Нэвтрэх
               </button>
               <span className="text-outline/40">/</span>
               <button
@@ -121,35 +121,35 @@ const SignIn = () => {
                 onClick={() => setIsSignUp(true)}
                 className={`text-sm font-semibold ${isSignUp ? 'text-primary' : 'text-outline/60'}`}
               >
-                Sign Up
+                Бүртгүүлэх
               </button>
             </div>
 
             <h1 className="text-3xl font-medium tracking-tight mb-2">
-              {isSignUp ? 'Create Account' : 'Welcome Back'}
+              {isSignUp ? 'Бүртгэл үүсгэх' : 'Дахин тавтай морил'}
             </h1>
             <p className="text-on-surface-variant text-sm mb-10">
-              {isSignUp ? 'Join as an agent to manage your listings.' : 'Sign in to manage your portfolio.'}
+              {isSignUp ? 'Агентаар нэгдэн заруудаа удирдаарай.' : 'Портфолиогоо удирдахын тулд нэвтэрнэ үү.'}
             </p>
 
             <form className="space-y-6" onSubmit={handleSubmit}>
               {isSignUp && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">First Name</label>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Нэр</label>
                     <input
                       type="text"
-                      placeholder="First name"
+                      placeholder="Нэр"
                       value={firstName}
                       onChange={(event) => setFirstName(event.target.value)}
                       className="w-full px-6 py-4 rounded-xl bg-surface-low border border-outline/10 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Last Name</label>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Овог</label>
                     <input
                       type="text"
-                      placeholder="Last name"
+                      placeholder="Овог"
                       value={lastName}
                       onChange={(event) => setLastName(event.target.value)}
                       className="w-full px-6 py-4 rounded-xl bg-surface-low border border-outline/10 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
@@ -159,7 +159,7 @@ const SignIn = () => {
               )}
 
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Email Address</label>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">И-мэйл хаяг</label>
                 <input 
                   type="email" 
                   placeholder="name@example.com"
@@ -171,7 +171,7 @@ const SignIn = () => {
 
               {isSignUp && (
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Phone Number</label>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Утасны дугаар</label>
                   <input
                     type="tel"
                     placeholder="5555-1234"
@@ -184,7 +184,7 @@ const SignIn = () => {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-outline">Password</label>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-outline">Нууц үг</label>
                 </div>
                 <input 
                   type="password" 
@@ -199,14 +199,14 @@ const SignIn = () => {
               {notice && <p className="text-xs text-primary">{notice}</p>}
 
               <button className="w-full bg-primary text-white py-4 rounded-xl font-bold hover:bg-primary-container transition-all flex items-center justify-center gap-2 group">
-                {isSignUp ? 'Sign Up' : 'Sign In'}
+                {isSignUp ? 'Бүртгүүлэх' : 'Нэвтрэх'}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
 
             <div className="mt-10 pt-10 border-t border-outline/5 text-center">
               <p className="text-sm text-on-surface-variant">
-                Interested in joining our collective? <a href="#" className="font-bold text-primary hover:underline">Apply for membership</a>
+                Манай хамт олонд нэгдэхийг хүсэж байна уу? <a href="#" className="font-bold text-primary hover:underline">Гишүүнчлэлд өргөдөл гаргах</a>
               </p>
             </div>
           </div>

@@ -17,7 +17,7 @@ const PropertyDetail = () => {
   React.useEffect(() => {
     const load = async () => {
       if (!id) {
-        setError('Listing not found.');
+        setError('Зар олдсонгүй.');
         setIsLoading(false);
         return;
       }
@@ -35,7 +35,7 @@ const PropertyDetail = () => {
         return;
       }
       if (!data) {
-        setError('Listing not found.');
+        setError('Зар олдсонгүй.');
         setIsLoading(false);
         return;
       }
@@ -76,8 +76,8 @@ const PropertyDetail = () => {
           </section>
         )}
         <section className="max-w-7xl mx-auto px-6 pb-8">
-          <p className="text-xs uppercase tracking-[0.25em] text-outline/70 mb-4">Featured Residence</p>
-          <h1 className="text-3xl md:text-4xl font-semibold mb-2">{property?.title ?? 'Loading...'}</h1>
+          <p className="text-xs uppercase tracking-[0.25em] text-outline/70 mb-4">Онцлох орон сууц</p>
+          <h1 className="text-3xl md:text-4xl font-semibold mb-2">{property?.title ?? 'Ачаалж байна...'}</h1>
           <div className="flex items-center gap-2 text-on-surface-variant text-sm">
             <MapPin className="w-4 h-4" />
             <span>{property?.location ?? '—'}</span>
@@ -95,21 +95,21 @@ const PropertyDetail = () => {
             <div className="relative rounded-2xl overflow-hidden bg-surface-low aspect-[16/11]">
               <img
                 src={galleryImages[activeIndex]}
-                alt={`${property?.title ?? 'Property'} ${activeIndex + 1}`}
+                alt={`${property?.title ?? 'Үл хөдлөх'} ${activeIndex + 1}`}
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
               <button
                 className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-sm flex items-center justify-center"
                 onClick={showPrev}
-                aria-label="Previous image"
+                aria-label="Өмнөх зураг"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-sm flex items-center justify-center"
                 onClick={showNext}
-                aria-label="Next image"
+                aria-label="Дараагийн зураг"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -120,7 +120,7 @@ const PropertyDetail = () => {
               <div key={img} className="rounded-xl overflow-hidden aspect-[4/3]">
                 <img
                   src={img}
-                  alt={`${property?.title ?? 'Property'} detail ${i + 1}`}
+                  alt={`${property?.title ?? 'Үл хөдлөх'} дэлгэрэнгүй ${i + 1}`}
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
@@ -133,23 +133,23 @@ const PropertyDetail = () => {
           <div className="lg:col-span-8 space-y-10">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white border border-outline/10 rounded-2xl p-6">
               <div>
-                <p className="text-[10px] uppercase tracking-widest text-outline/70 mb-2">Monthly Rent</p>
+                <p className="text-[10px] uppercase tracking-widest text-outline/70 mb-2">Сарын түрээс</p>
                 <p className="text-lg font-semibold">{formatMNTCompact(property?.price)}</p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-widest text-outline/70 mb-2">Bedrooms</p>
+                <p className="text-[10px] uppercase tracking-widest text-outline/70 mb-2">Унтлагын өрөө</p>
                 <p className="text-lg font-semibold flex items-center gap-2">
                   <BedDouble className="w-4 h-4" /> {property?.bed ?? '—'}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-widest text-outline/70 mb-2">Bathrooms</p>
+                <p className="text-[10px] uppercase tracking-widest text-outline/70 mb-2">Угаалгын өрөө</p>
                 <p className="text-lg font-semibold flex items-center gap-2">
                   <Bath className="w-4 h-4" /> {property?.bath ?? '—'}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-widest text-outline/70 mb-2">Area</p>
+                <p className="text-[10px] uppercase tracking-widest text-outline/70 mb-2">Талбай</p>
                 <p className="text-lg font-semibold flex items-center gap-2">
                   <Square className="w-4 h-4" /> {formatArea(property?.area)}
                 </p>
@@ -157,17 +157,17 @@ const PropertyDetail = () => {
             </div>
 
             <div>
-              <h2 className="text-xl font-semibold mb-4">Information</h2>
+              <h2 className="text-xl font-semibold mb-4">Мэдээлэл</h2>
               <div className="space-y-4 text-on-surface-variant text-sm leading-relaxed">
                 <p>
                   {property?.description ??
-                    'Clean lines, sunlit interiors, and a calm palette define this residence. Thoughtful proportions create an easy flow between living, dining, and outdoor spaces.'}
+                    'Цэвэр шугам, нарны гэрэлтэй дотоод орчин, намуухан өнгөний шийдэл энэ орон сууцыг тодорхойлно. Бодлоготой харьцаа нь амрах, хооллох болон гаднах орон зайн хоорондын урсгалыг хялбар болгодог.'}
                 </p>
               </div>
             </div>
 
             <div>
-              <h2 className="text-xl font-semibold mb-4">Address</h2>
+              <h2 className="text-xl font-semibold mb-4">Хаяг</h2>
               <div className="text-sm text-on-surface-variant leading-relaxed">
                 <p>{property?.location ?? '—'}</p>
               </div>
@@ -177,8 +177,8 @@ const PropertyDetail = () => {
           <div className="lg:col-span-4">
             <div className="bg-white border border-outline/10 rounded-2xl p-6 space-y-6">
               <div>
-                <h3 className="text-lg font-semibold mb-1">Contact property</h3>
-                <p className="text-sm text-on-surface-variant">Reach out directly for availability and private tours.</p>
+                <h3 className="text-lg font-semibold mb-1">Үл хөдлөхтэй холбогдох</h3>
+                <p className="text-sm text-on-surface-variant">Боломжит байдал болон хувийн үзлэгийн талаар шууд холбогдоно уу.</p>
               </div>
               <div className="space-y-3 text-sm text-on-surface-variant">
                 <div className="flex items-center gap-3">
@@ -191,7 +191,7 @@ const PropertyDetail = () => {
                 </div>
                 <div className="flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-outline" />
-                  <span>Open House: 9am - 5pm</span>
+                  <span>Нээлттэй үзлэг: 09:00 - 17:00</span>
                 </div>
               </div>
             </div>

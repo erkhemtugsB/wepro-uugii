@@ -63,7 +63,7 @@ const NewListing = () => {
       const imageUrls = await uploadImages();
       const { data: userData, error: userError } = await supabase.auth.getUser();
       if (userError || !userData.user) {
-        setError('Please sign in to publish a listing.');
+        setError('Зар нийтлэхийн тулд нэвтэрнэ үү.');
         return;
       }
       const toNumber = (value: string) => (value.trim() ? Number(value) : null);
@@ -80,7 +80,7 @@ const NewListing = () => {
         user_id: userData.user.id
       });
       if (insertError) throw insertError;
-      setSuccess('Listing created.');
+      setSuccess('Зар үүсгэгдлээ.');
       setTitle('');
       setDescription('');
       setLocation('');
@@ -90,7 +90,7 @@ const NewListing = () => {
       setBath('');
       setImages([]);
     } catch (submitError) {
-      const message = submitError instanceof Error ? submitError.message : 'Unable to create listing.';
+      const message = submitError instanceof Error ? submitError.message : 'Зар үүсгэж чадсангүй.';
       setError(message);
     } finally {
       setIsSubmitting(false);
@@ -110,15 +110,15 @@ const NewListing = () => {
         <section className="max-w-6xl mx-auto px-6">
           <div className="mb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h1 className="text-4xl md:text-5xl font-medium tracking-tight mb-3">New Listing</h1>
-              <p className="text-on-surface-variant">Curate a new residence for your portfolio.</p>
+              <h1 className="text-4xl md:text-5xl font-medium tracking-tight mb-3">Шинэ зар</h1>
+              <p className="text-on-surface-variant">Портфолиодоо шинэ орон сууц сонгон нэмнэ үү.</p>
             </div>
             <button
               type="button"
               onClick={handleLogout}
               className="px-6 py-3 rounded-xl border border-outline/20 text-sm font-semibold hover:bg-surface-low transition-all"
             >
-              Logout
+              Гарах
             </button>
           </div>
 
@@ -126,11 +126,11 @@ const NewListing = () => {
             <div className="lg:col-span-8 space-y-8">
               <div>
                 <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">
-                  Property Title
+                  Объектын гарчиг
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. The Glass Pavilion at Ridgeview"
+                  placeholder="жишээ нь: Ridgeview дахь Glass Pavilion"
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   className="w-full h-12 rounded-xl border border-outline/20 px-5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
@@ -139,11 +139,11 @@ const NewListing = () => {
 
               <div>
                 <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">
-                  Description
+                  Тайлбар
                 </label>
                 <textarea
                   rows={6}
-                  placeholder="Describe the architectural intent and lifestyle experience..."
+                  placeholder="Архитектурын санаа болон амьдрах туршлагыг тайлбарлана уу..."
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                   className="w-full rounded-xl border border-outline/20 px-5 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
@@ -152,16 +152,16 @@ const NewListing = () => {
 
               <div>
                 <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">
-                  Images
+                  Зургууд
                 </label>
                 <div className="border border-dashed border-outline/30 rounded-2xl p-10 text-center bg-surface-low">
                   <div className="w-12 h-12 mx-auto rounded-full bg-white border border-outline/10 flex items-center justify-center mb-4">
                     <span className="text-lg">+</span>
                   </div>
-                  <p className="text-sm font-medium">Drag and drop high-resolution imagery</p>
-                  <p className="text-xs text-on-surface-variant mt-2">RAW or TIFF preferred. Max 50MB per file.</p>
+                  <p className="text-sm font-medium">Өндөр нягтралтай зургуудыг чирж оруулна уу</p>
+                  <p className="text-xs text-on-surface-variant mt-2">RAW эсвэл TIFF илүү тохиромжтой. Нэг файл 50MB хүртэл.</p>
                   <label className="inline-flex mt-4 px-4 py-2 rounded-lg border border-outline/20 text-xs font-semibold cursor-pointer">
-                    Select Files
+                    Файл сонгох
                     <input type="file" multiple className="hidden" onChange={handleFiles} />
                   </label>
                 </div>
@@ -178,7 +178,7 @@ const NewListing = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Price (USD)</label>
+                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Үнэ (USD)</label>
                   <input
                     type="text"
                     placeholder="₮ 4,500,000"
@@ -193,7 +193,7 @@ const NewListing = () => {
                   )}
                 </div>
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Location</label>
+                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Байршил</label>
                   <input
                     type="text"
                     placeholder="Aspen, Colorado"
@@ -206,7 +206,7 @@ const NewListing = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Bedrooms</label>
+                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Унтлагын өрөө</label>
                   <input
                     type="text"
                     placeholder="4"
@@ -216,7 +216,7 @@ const NewListing = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Bathrooms</label>
+                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Угаалгын өрөө</label>
                   <input
                     type="text"
                     placeholder="5.5"
@@ -226,7 +226,7 @@ const NewListing = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Area (м²)</label>
+                  <label className="text-[10px] uppercase tracking-[0.3em] text-outline/70 block mb-3">Талбай (м²)</label>
                   <input
                     type="text"
                     placeholder="62.5"
@@ -240,34 +240,34 @@ const NewListing = () => {
 
             <div className="lg:col-span-4 space-y-6">
               <div className="bg-white border border-outline/10 rounded-2xl p-6">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.25em] text-outline/70 mb-4">Listing Details</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.25em] text-outline/70 mb-4">Зарын дэлгэрэнгүй</h3>
                 <div className="space-y-3 text-sm text-on-surface-variant">
                   <div className="flex items-center justify-between">
-                    <span>Category</span>
-                    <span className="text-on-surface">Modern Residence</span>
+                    <span>Ангилал</span>
+                    <span className="text-on-surface">Орчин үеийн орон сууц</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span>Visibility</span>
-                    <span className="text-on-surface">Public</span>
+                    <span>Харагдах байдал</span>
+                    <span className="text-on-surface">Нийтийн</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span>Agent</span>
+                    <span>Агент</span>
                     <span className="text-on-surface">Wepro Uugii</span>
                   </div>
                 </div>
               </div>
 
               <div className="bg-white border border-outline/10 rounded-2xl p-6">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.25em] text-outline/70 mb-4">Publish Listing</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.25em] text-outline/70 mb-4">Зар нийтлэх</h3>
                 <p className="text-sm text-on-surface-variant mb-6">
-                  Confirm details before publishing to the public catalog.
+                  Нийтийн каталогоор нийтлэхийн өмнө мэдээллээ баталгаажуулна уу.
                 </p>
                 <button
                   type="submit"
                   className="w-full bg-primary text-white py-3 rounded-xl font-bold hover:bg-primary-container transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? 'Publishing...' : 'Publish Listing'}
+                  {isSubmitting ? 'Нийтэлж байна...' : 'Зар нийтлэх'}
                 </button>
                 {error && <p className="text-xs text-red-600 mt-4">{error}</p>}
                 {success && <p className="text-xs text-primary mt-4">{success}</p>}

@@ -8,10 +8,18 @@ const Footer = () => (
         <div>
           <div className="text-4xl font-normal font-signature mb-8">Wepro Uugii</div>
           <p className="text-on-surface-variant max-w-sm leading-relaxed mb-10">
-            Founded on the principles of architectural integrity and bespoke service. We represent the world's most significant homes with the reverence they deserve.
+            Архитектурын үнэнч зарчим, тусгайлсан үйлчилгээнд тулгуурлан байгуулагдсан. Дэлхийн хамгийн үнэ цэнтэй орон сууцуудыг зохих хүндэтгэлтэйгээр төлөөлдөг.
           </p>
           <div className="flex gap-6">
-            <Facebook className="w-5 h-5 text-outline hover:text-primary cursor-pointer transition-colors" />
+            <a
+              href="https://www.facebook.com/uugii.uugii.15600"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex"
+              aria-label="Facebook"
+            >
+              <Facebook className="w-5 h-5 text-outline hover:text-primary cursor-pointer transition-colors" />
+            </a>
             <Instagram className="w-5 h-5 text-outline hover:text-primary cursor-pointer transition-colors" />
             <Mail className="w-5 h-5 text-outline hover:text-primary cursor-pointer transition-colors" />
             <MapPin className="w-5 h-5 text-outline hover:text-primary cursor-pointer transition-colors" />
@@ -19,18 +27,18 @@ const Footer = () => (
         </div>
 
         <div>
-          <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] mb-8">Experience</h4>
+          <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] mb-8">Туршлага</h4>
           <ul className="space-y-4 text-sm text-on-surface-variant">
-            <li><a href="#" className="hover:text-primary transition-colors">Properties</a></li>
-            <li><a href="#" className="hover:text-primary transition-colors">The Journal</a></li>
-            <li><a href="#" className="hover:text-primary transition-colors">Private Search</a></li>
-            <li><a href="#" className="hover:text-primary transition-colors">Art & Design</a></li>
+            <li><a href="#" className="hover:text-primary transition-colors">Үл хөдлөхүүд</a></li>
+            <li><a href="#" className="hover:text-primary transition-colors">Сэтгүүл</a></li>
+            <li><a href="#" className="hover:text-primary transition-colors">Хувийн хайлт</a></li>
+            <li><a href="#" className="hover:text-primary transition-colors">Урлаг ба дизайн</a></li>
           </ul>
         </div>
       </div>
 
       <div className="pt-12 border-t border-outline/10 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-outline">
-        <p>© 2026 Wepro Uugii. Architectural Integrity in Real Estate.</p>
+        <p>© 2026 Wepro Uugii. Үл хөдлөхөд архитектурын үнэнч зарчим.</p>
       </div>
     </div>
   </footer>

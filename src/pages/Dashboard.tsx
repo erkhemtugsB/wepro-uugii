@@ -19,7 +19,7 @@ const Dashboard = () => {
     const load = async () => {
       const { data: userData, error: userError } = await supabase.auth.getUser();
       if (userError || !userData.user) {
-        setError('Please sign in to view your listings.');
+        setError('Заруудаа харах бол нэвтэрнэ үү.');
         setIsLoading(false);
         return;
       }
@@ -40,7 +40,7 @@ const Dashboard = () => {
   }, []);
 
   const handleDelete = async (estateId: string) => {
-    if (!confirm('Delete this listing?')) return;
+    if (!confirm('Энэ зарыг устгах уу?')) return;
     setIsDeletingId(estateId);
     const { data: deletedRows, error: deleteError } = await supabase
       .from('estate')
@@ -53,7 +53,7 @@ const Dashboard = () => {
       return;
     }
     if (!deletedRows || deletedRows.length === 0) {
-      setError('No listing was deleted. Please try again.');
+      setError('Ямар ч зар устгагдсангүй. Дахин оролдоно уу.');
       setIsDeletingId(null);
       return;
     }
@@ -75,14 +75,14 @@ const Dashboard = () => {
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3">
             <Link to="/new-listing" className="bg-primary text-white px-6 py-3 rounded-xl font-bold hover:bg-primary-container transition-all inline-flex items-center gap-2 w-full sm:w-auto justify-center">
               <Plus className="w-5 h-5" />
-              New Listing
+              Шинэ зар
             </Link>
             <button
               type="button"
               onClick={handleLogout}
               className="px-6 py-3 rounded-xl border border-outline/20 text-sm font-semibold hover:bg-surface-low transition-all w-full sm:w-auto"
             >
-              Logout
+              Гарах
             </button>
           </div>
         </header>
@@ -93,7 +93,7 @@ const Dashboard = () => {
             <div className="absolute top-6 right-6 md:top-8 md:right-8 text-outline/20 group-hover:text-primary/20 transition-colors">
               <Home className="w-10 h-10" />
             </div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4">Total Listings</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4">Нийт зар</p>
             <div className="text-4xl sm:text-5xl md:text-6xl font-light mb-4">{isLoading ? '—' : estates.length}</div>
           </div>
 
@@ -101,7 +101,7 @@ const Dashboard = () => {
             <div className="absolute top-6 right-6 md:top-8 md:right-8 text-outline/20 group-hover:text-primary/20 transition-colors">
               <TrendingUp className="w-10 h-10" />
             </div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4">Recent Sales</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-4">Сүүлийн борлуулалт</p>
             <div className="text-4xl sm:text-5xl md:text-6xl font-light mb-4">
               {isLoading ? '—' : formatMNTCompact(totalRevenue)}
             </div>
@@ -136,7 +136,7 @@ const Dashboard = () => {
               </div>
 
               <div className="w-full md:w-auto text-left md:text-right md:px-10 md:border-x md:border-outline/5">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-outline mb-1">Asking Price</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-outline mb-1">Санал болгож буй үнэ</p>
                 <p className="text-2xl font-medium">{formatMNTCompact(property.price)}</p>
               </div>
 
@@ -147,7 +147,7 @@ const Dashboard = () => {
                   disabled={isDeletingId === property.id}
                 >
                   <Trash2 className="w-4 h-4" />
-                  {isDeletingId === property.id ? 'Deleting...' : 'Delete'}
+                  {isDeletingId === property.id ? 'Устгаж байна...' : 'Устгах'}
                 </button>
                 <Link to={`/property/${property.id}`} className="p-3 rounded-xl bg-surface-low border border-outline/10 hover:bg-surface-container transition-all">
                   <Eye className="w-5 h-5 text-outline" />
@@ -159,7 +159,7 @@ const Dashboard = () => {
 
         <footer className="mt-32 pt-12 border-t border-outline/10 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-outline">
           <span className="text-on-surface">Wepro Uugii</span>
-          <p>© 2026 Wepro Uugii. Architectural Integrity in Real Estate.</p>
+          <p>© 2026 Wepro Uugii. Үл хөдлөхөд архитектурын үнэнч зарчим.</p>
         </footer>
       </main>
     </div>

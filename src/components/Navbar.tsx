@@ -39,7 +39,7 @@ const Navbar = () => {
 
   const isAuthed = Boolean(userEmail);
   const onDashboard = location.pathname.startsWith('/dashboard') || location.pathname.startsWith('/new-listing');
-  const toggleLabel = onDashboard ? 'Home' : 'Dashboard';
+  const toggleLabel = onDashboard ? 'Нүүр' : 'Хяналтын самбар';
   const toggleHref = onDashboard ? '/' : '/dashboard';
 
   return (
@@ -69,13 +69,13 @@ const Navbar = () => {
               onClick={handleLogout}
               className="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.2em] border border-outline/20 hover:bg-surface-container transition-colors"
             >
-              Logout
+              Гарах
             </button>
           ) : (
             <Link
               to="/signin"
               className="p-2 rounded-full text-outline hover:text-primary hover:bg-surface-container transition-colors"
-              aria-label="User account"
+              aria-label="Хэрэглэгчийн бүртгэл"
             >
               <User className="w-5 h-5" />
             </Link>

@@ -25,7 +25,7 @@ const Hero = () => (
   <section className="relative pt-0 pb-0 overflow-hidden bg-[#f5f5f2] min-h-[80vh] flex items-center">
     <div className="max-w-7xl mx-auto px-6 relative">
       <div className="hidden lg:flex absolute left-0 top-28 flex-col items-center gap-20 text-[10px] uppercase tracking-[0.45em] text-outline/70">
-        <span className="rotate-180 [writing-mode:vertical-rl]">Real estate agent</span>
+        <span className="rotate-180 [writing-mode:vertical-rl]">Үл хөдлөх хөрөнгийн агент</span>
         <div className="h-24 w-px bg-outline/20" />
         <span className="rotate-180 [writing-mode:vertical-rl]">2026</span>
       </div>
@@ -42,11 +42,11 @@ const Hero = () => (
           <div className="flex gap-12 text-sm text-on-surface-variant mb-12">
             <div>
               <div className="text-4xl text-on-surface font-light">+200</div>
-              <div className="text-[11px] uppercase tracking-[0.2em]">Projects completed</div>
+              <div className="text-[11px] uppercase tracking-[0.2em]">Дуусгасан төслүүд</div>
             </div>
             <div>
               <div className="text-4xl text-on-surface font-light">+50</div>
-              <div className="text-[11px] uppercase tracking-[0.2em]">Properties sold</div>
+              <div className="text-[11px] uppercase tracking-[0.2em]">Борлуулсан үл хөдлөхүүд</div>
             </div>
           </div>
 
@@ -54,11 +54,11 @@ const Hero = () => (
             Сайн уу
           </div>
           <div className="mt-6 text-sm text-on-surface-variant tracking-wide">
-            — I’m Wepro Uugii, a real estate curator.
+            — Би Wepro Uugii, үл хөдлөх хөрөнгийн куратор.
           </div>
 
           <div className="mt-12 text-[12px] uppercase tracking-[0.35em] text-outline/70 flex items-center gap-3">
-            <span>Scroll down</span>
+            <span>Доош гүйлгэнэ үү</span>
             <span className="inline-block w-10 h-px bg-outline/40" />
           </div>
         </motion.div>
@@ -159,9 +159,9 @@ const Home = () => {
         <section className="py-24 max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
             <div>
-              <h2 className="text-2xl md:text-3xl font-semibold mb-2">Location</h2>
+              <h2 className="text-2xl md:text-3xl font-semibold mb-2">Байршил</h2>
               <p className="text-on-surface-variant text-sm">
-                {isLoading ? 'Loading properties...' : `We found ${estates.length} properties`}
+                {isLoading ? 'Үл хөдлөхүүдийг ачаалж байна...' : `Бид ${estates.length} үл хөдлөх оллоо`}
               </p>
             </div>
           </div>

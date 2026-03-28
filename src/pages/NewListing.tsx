@@ -252,7 +252,7 @@ const NewListing = () => {
                   </div>
                   <div className="flex items-center justify-between">
                     <span>Agent</span>
-                    <span className="text-on-surface">Bayarmaa Chuluut</span>
+                    <span className="text-on-surface">Wepro Uugii</span>
                   </div>
                 </div>
               </div>
